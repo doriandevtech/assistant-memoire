@@ -28,10 +28,10 @@ Niveau 3 de l'auto-formation IA. Assistant documentaire local (RAG) en Python : 
 
 - [x] Étape 1 : corpus fictif (13 documents Markdown, projet Orion, environ 2 500 mots)
 - [x] Étape 2 : découpage en passages avec métadonnées (62 passages sur le corpus)
-- [x] Étape 3 : index d'embeddings et recherche top-k (modèle e5 local, 17 questions : 88 % au premier rang, 94 % à 3, 100 % à 5 ; PR 6 fusionnée le 30/12/2026)
-- [x] Étape 4 : réponse avec citations, refus hors corpus (PR 9 ; validée par Dorian le 31/12/2026 sur les réponses du modèle local, PR 15. Note : l'API Claude n'a jamais été essayée ; le modèle local fait des erreurs, 12/22 justes et bien sourcées)
-- [ ] Étape 5 : évaluation (partie gratuite faite, PR 14 : 38 questions, dont 30 sur le projet et 8 sans rapport ; document attendu à 5 : 22/22 ; 7 des 8 questions sans réponse proches du projet passent les contrôles avant appel. Réponses rédigées mesurées avec le modèle local seulement, issue #8 : 12/22 justes et bien sourcées à la relecture. API Claude non mesurée)
-- [x] Étape 6 : README avec sorties réelles et bilan (`BILAN.md`), validés par Dorian le 01/01/2027 (PR 16)
+- [x] Étape 3 : index d'embeddings et recherche top-k (modèle e5 local, 17 questions : 88 % au premier rang, 94 % à 3, 100 % à 5)
+- [x] Étape 4 : réponse avec citations, refus hors corpus (validée par Dorian le 31/12/2026 sur les réponses du modèle local. Note : l'API Claude n'a jamais été essayée ; le modèle local fait des erreurs, 12/22 justes et bien sourcées)
+- [x] Étape 5 : évaluation, close sans mesurer l'API Claude, qui est payante (38 questions, dont 30 sur le projet et 8 sans rapport ; document attendu à 5 : 22/22 ; 7 des 8 questions sans réponse proches du projet passent les contrôles avant appel. Réponses rédigées mesurées avec le modèle local seulement : 12/22 justes et bien sourcées à la relecture)
+- [x] Étape 6 : README avec sorties réelles et bilan (`BILAN.md`), validés par Dorian le 01/01/2027
 
 ## Hooks
 
