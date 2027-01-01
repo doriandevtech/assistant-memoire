@@ -4,7 +4,7 @@ Assistant documentaire local en ligne de commande : il retrouve les passages uti
 
 > **Données fictives.** Tout le contenu de `corpus/` est inventé : le projet Orion, les personnes, les dates et les décisions. Aucun document réel n'est utilisé. La commande `repondre` sans `--local` envoie la question et les passages trouvés à l'API Claude : n'ajoutez dans `corpus/` que des documents que vous avez le droit de transmettre.
 
-Projet réalisé dans le cadre de l'auto-formation IA (niveau 3, assistant documentaire RAG). Le [bilan](BILAN.md) en résume les résultats et les difficultés.
+Projet réalisé dans le cadre de l'auto-formation IA (niveau 3, assistant documentaire RAG). Le [bilan](BILAN.md) en résume les résultats et les difficultés. Le [récapitulatif](RECAPITULATIF.md) retrace les étapes menées.
 
 ## Ce qui marche, et ses limites
 
