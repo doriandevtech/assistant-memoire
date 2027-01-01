@@ -34,6 +34,8 @@ Le premier `indexer` télécharge le modèle `intfloat/multilingual-e5-small` (l
 
 ## Utilisation
 
+![Une réponse qui cite sa source, puis un refus quand l'information manque, sur les données fictives](docs/demo.png)
+
 ```bash
 assistant-memoire-rag indexer                       # découpe corpus/ et construit index/
 assistant-memoire-rag chercher "Pourquoi la mise en production a-t-elle été repoussée ?" -k 3
