@@ -1,0 +1,25 @@
+from assistant_memoire.corpus import charger_corpus
+
+
+def test_noms_relatifs_et_ordre_stable(tmp_path):
+    (tmp_path / "b.md").write_text("## B\n\nTexte b.\n", encoding="utf-8")
+    (tmp_path / "a.md").write_text("## A\n\nTexte a.\n", encoding="utf-8")
+    sous = tmp_path / "specs"
+    sous.mkdir()
+    (sous / "c.md").write_text("## C\n\nTexte c.\n", encoding="utf-8")
+
+    passages = charger_corpus(tmp_path)
+
+    assert [p.fichier for p in passages] == ["a.md", "b.md", "specs/c.md"]
+    assert [p.identifiant for p in passages] == ["a.md#1", "b.md#1", "specs/c.md#1"]
+
+
+def test_ignore_les_fichiers_qui_ne_sont_pas_markdown(tmp_path):
+    (tmp_path / "note.txt").write_text("## Non\n\nIgnoré.\n", encoding="utf-8")
+    (tmp_path / "doc.md").write_text("## Oui\n\nPris.\n", encoding="utf-8")
+
+    assert [p.fichier for p in charger_corpus(tmp_path)] == ["doc.md"]
+
+
+def test_dossier_vide_donne_aucun_passage(tmp_path):
+    assert charger_corpus(tmp_path) == []

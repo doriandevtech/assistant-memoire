@@ -1,0 +1,20 @@
+"""Lecture du corpus sur disque. Seule couche de ce module à toucher aux fichiers."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from assistant_memoire.decoupage import Passage, decouper_document
+
+
+def charger_corpus(dossier: Path) -> list[Passage]:
+    """Lit tous les Markdown du dossier (récursivement) et renvoie leurs passages.
+
+    Les fichiers sont triés par chemin, pour que la numérotation soit stable d'un lancement
+    à l'autre. Le nom d'un fichier est son chemin relatif à ``dossier``, en séparateurs ``/``.
+    """
+    passages: list[Passage] = []
+    for chemin in sorted(dossier.rglob("*.md")):
+        nom = chemin.relative_to(dossier).as_posix()
+        passages.extend(decouper_document(nom, chemin.read_text(encoding="utf-8")))
+    return passages

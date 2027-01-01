@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Installer le projet et les outils de développement
+        run: |
+          python -m pip install --upgrade pip setuptools
+          # Version CPU de torch : les runners GitHub n'ont pas de GPU, inutile de télécharger CUDA.
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]" pip-audit
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Audit des dépendances
+        run: pip-audit --skip-editable
+
+  hooks:
+    # Les hooks tournent avec le python3 du système, plus ancien que celui du projet.
+    # 24.04 : Python 3.9 n'est pas fourni pour les versions plus récentes.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+
+      - name: Installer pytest
+        run: python -m pip install pytest
+
+      - name: Tests des hooks
+        # --noconftest : conftest.py importe numpy, inutile ici.
+        run: python -m pytest -q --noconftest tests/test_hook_skills.py tests/test_hook_proteger_main.py
+
+  evaluation:
+    # Recherche et refus avant appel avec le vrai modèle d'embeddings, sans modèle de génération.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: huggingface-${{ hashFiles('src/assistant_memoire/embeddings.py') }}
+
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip setuptools
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+
+      - name: Indexer le corpus
+        run: assistant-memoire indexer
+
+      - name: Évaluer la recherche et le refus
+        # Échoue si l'un des deux critères n'est plus atteint.
+        run: python evals/evaluer.py
