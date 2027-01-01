@@ -1,6 +1,6 @@
 # Bilan du projet
 
-Auto-formation IA, niveau 3 : un assistant documentaire local (RAG) qui répond à des questions sur des documents de projet fictifs et cite ses sources.
+Auto-formation IA, niveau 3 : un assistant documentaire RAG local qui répond à des questions sur des documents de projet fictifs et cite ses sources.
 
 ## Ce qui a été construit
 

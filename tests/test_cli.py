@@ -1,6 +1,6 @@
 import pytest
 
-from assistant_memoire.cli import main
+from assistant_memoire_rag.cli import main
 
 
 @pytest.fixture
@@ -211,7 +211,7 @@ def test_repondre_local_utilise_le_modele_local_sans_cle(
     capsys.readouterr()
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     client = _ClientFixe("La recette exige 95 pour cent [1].")
-    monkeypatch.setattr("assistant_memoire.cli.ClientLocal", lambda: client)
+    monkeypatch.setattr("assistant_memoire_rag.cli.ClientLocal", lambda: client)
 
     code = main(
         [

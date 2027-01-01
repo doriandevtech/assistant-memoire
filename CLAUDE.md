@@ -1,6 +1,6 @@
-# CLAUDE.md : assistant-memoire-projet
+# CLAUDE.md : assistant-memoire-rag
 
-Niveau 3 de l'auto-formation IA. Assistant documentaire local (RAG) en Python : il répond à des questions sur des documents de projet et cite ses sources.
+Niveau 3 de l'auto-formation IA. Assistant documentaire RAG local en Python : il répond à des questions sur des documents de projet et cite ses sources.
 
 ## Règles
 

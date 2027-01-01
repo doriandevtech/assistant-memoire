@@ -3,8 +3,8 @@ import urllib.error
 
 import pytest
 
-from assistant_memoire import generation
-from assistant_memoire.generation import ClientClaude, ErreurApi, extraire_texte
+from assistant_memoire_rag import generation
+from assistant_memoire_rag.generation import ClientClaude, ErreurApi, extraire_texte
 
 
 class FausseReponse:

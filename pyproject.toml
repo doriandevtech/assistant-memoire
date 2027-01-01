@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "assistant-memoire-projet"
+name = "assistant-memoire-rag"
 version = "0.1.2"
-description = "Assistant documentaire local : réponses citées sur des documents de projet fictifs"
+description = "Assistant documentaire RAG local : réponses citées sur des documents de projet fictifs"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -20,7 +20,7 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-assistant-memoire = "assistant_memoire.cli:main"
+assistant-memoire-rag = "assistant_memoire_rag.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

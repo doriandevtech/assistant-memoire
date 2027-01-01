@@ -11,7 +11,7 @@ from typing import Protocol
 
 import numpy as np
 
-from assistant_memoire.decoupage import Passage
+from assistant_memoire_rag.decoupage import Passage
 
 PREFIXE_PASSAGE = "passage: "
 PREFIXE_REQUETE = "query: "

@@ -11,13 +11,13 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-from assistant_memoire.corpus import charger_corpus
-from assistant_memoire.embeddings import Encodeur, EncodeurE5, texte_a_indexer
-from assistant_memoire.generation import ClientClaude, ErreurApi
-from assistant_memoire.generation_locale import ClientLocal
-from assistant_memoire.index import Index, IndexAbsent, charger, empreinte_corpus, sauvegarder
-from assistant_memoire.recherche import Resultat, top_k
-from assistant_memoire.reponse import ClientGeneration, ReponseNonVerifiee, repondre
+from assistant_memoire_rag.corpus import charger_corpus
+from assistant_memoire_rag.embeddings import Encodeur, EncodeurE5, texte_a_indexer
+from assistant_memoire_rag.generation import ClientClaude, ErreurApi
+from assistant_memoire_rag.generation_locale import ClientLocal
+from assistant_memoire_rag.index import Index, IndexAbsent, charger, empreinte_corpus, sauvegarder
+from assistant_memoire_rag.recherche import Resultat, top_k
+from assistant_memoire_rag.reponse import ClientGeneration, ReponseNonVerifiee, repondre
 
 EXTRAIT_MAX = 160
 AVERTISSEMENT_LOCAL = "À vérifier dans les sources citées."
@@ -33,8 +33,8 @@ def main(
     Codes de sortie : 0 succès, 1 erreur de données, d'index ou d'API, 2 erreur d'argument.
     """
     parseur = argparse.ArgumentParser(
-        prog="assistant-memoire",
-        description="Recherche dans des documents de projet, avec les passages cités.",
+        prog="assistant-memoire-rag",
+        description="Assistant RAG sur des documents de projet, avec les passages cités.",
     )
     parseur.add_argument(
         "--corpus", type=Path, default=Path("corpus"), help="dossier des documents Markdown"

@@ -1,9 +1,9 @@
 ---
 name: pr-prepare
-description: Préparer une pull request pour assistant-memoire-projet : branche dédiée, vérification du corpus fictif et des tests, commits au format du projet, titre et description. À utiliser quand l'utilisateur demande d'ouvrir une PR, de préparer une PR ou de pousser une branche pour revue.
+description: Préparer une pull request pour assistant-memoire-rag : branche dédiée, vérification du corpus fictif et des tests, commits au format du projet, titre et description. À utiliser quand l'utilisateur demande d'ouvrir une PR, de préparer une PR ou de pousser une branche pour revue.
 ---
 
-# Préparer une pull request : assistant-memoire-projet
+# Préparer une pull request : assistant-memoire-rag
 
 Cible : `main`. Ne jamais pousser directement sur `main`.
 

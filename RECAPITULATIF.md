@@ -1,4 +1,4 @@
-# Récapitulatif des étapes
+# Récapitulatif des étapes : assistant mémoire de projet (RAG)
 
 Le projet a été développé du 30/12/2026 au 01/01/2027, une branche et une pull request par changement. Ce dépôt en publie le résultat sans l'historique de développement.
 

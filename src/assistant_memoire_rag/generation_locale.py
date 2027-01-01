@@ -11,7 +11,7 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from assistant_memoire.generation import ErreurApi
+from assistant_memoire_rag.generation import ErreurApi
 
 MODELE_LOCAL = "Qwen/Qwen3-1.7B"
 REVISION = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"

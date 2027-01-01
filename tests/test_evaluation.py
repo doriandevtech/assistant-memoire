@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from assistant_memoire.evaluation import (
+from assistant_memoire_rag.evaluation import (
     atteint_seuil,
     compter_refus,
     document_trouve,

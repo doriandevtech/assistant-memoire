@@ -17,7 +17,7 @@ from typing import IO
 
 import numpy as np
 
-from assistant_memoire.decoupage import Passage
+from assistant_memoire_rag.decoupage import Passage
 
 FICHIER_INDEX = "index.npz"
 

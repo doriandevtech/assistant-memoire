@@ -1,5 +1,5 @@
-from assistant_memoire.decoupage import Passage
-from assistant_memoire.embeddings import (
+from assistant_memoire_rag.decoupage import Passage
+from assistant_memoire_rag.embeddings import (
     PREFIXE_PASSAGE,
     PREFIXE_REQUETE,
     preparer_passage,

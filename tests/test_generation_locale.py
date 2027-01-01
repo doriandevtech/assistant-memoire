@@ -1,6 +1,6 @@
 import pytest
 
-from assistant_memoire.generation_locale import (
+from assistant_memoire_rag.generation_locale import (
     MAX_TOKENS_LOCAL,
     ClientLocal,
     ErreurGeneration,

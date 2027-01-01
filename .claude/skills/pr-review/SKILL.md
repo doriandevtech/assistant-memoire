@@ -1,9 +1,9 @@
 ---
 name: pr-review
-description: Faire la revue d'une pull request ou de modifications en cours sur assistant-memoire-projet, en français, par ordre de gravité (fidélité des réponses aux sources, corpus fictif, citations, tests, conventions). À utiliser quand l'utilisateur demande de relire, reviewer ou vérifier une PR ou un diff avant fusion.
+description: Faire la revue d'une pull request ou de modifications en cours sur assistant-memoire-rag, en français, par ordre de gravité (fidélité des réponses aux sources, corpus fictif, citations, tests, conventions). À utiliser quand l'utilisateur demande de relire, reviewer ou vérifier une PR ou un diff avant fusion.
 ---
 
-# Revue de PR : assistant-memoire-projet
+# Revue de PR : assistant-memoire-rag
 
 ## 1. Récupérer le diff
 
