@@ -4,8 +4,8 @@ import os
 import numpy as np
 import pytest
 
-from assistant_memoire.decoupage import Passage
-from assistant_memoire.index import (
+from assistant_memoire_rag.decoupage import Passage
+from assistant_memoire_rag.index import (
     FICHIER_INDEX,
     Index,
     IndexAbsent,

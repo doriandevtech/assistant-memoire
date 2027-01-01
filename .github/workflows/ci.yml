@@ -71,7 +71,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.cache/huggingface
-          key: huggingface-${{ hashFiles('src/assistant_memoire/embeddings.py') }}
+          key: huggingface-${{ hashFiles('src/assistant_memoire_rag/embeddings.py') }}
 
       - name: Installer le projet
         run: |
@@ -80,7 +80,7 @@ jobs:
           python -m pip install -e .
 
       - name: Indexer le corpus
-        run: assistant-memoire indexer
+        run: assistant-memoire-rag indexer
 
       - name: Évaluer la recherche et le refus
         # Échoue si l'un des deux critères n'est plus atteint.

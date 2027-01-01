@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from assistant_memoire.decoupage import Passage
+from assistant_memoire_rag.decoupage import Passage
 
 
 @dataclass(frozen=True)

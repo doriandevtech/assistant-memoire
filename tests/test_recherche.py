@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from assistant_memoire.decoupage import Passage
-from assistant_memoire.recherche import top_k
+from assistant_memoire_rag.decoupage import Passage
+from assistant_memoire_rag.recherche import top_k
 
 
 def _passages(n: int) -> list[Passage]:

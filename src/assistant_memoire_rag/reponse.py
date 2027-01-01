@@ -16,8 +16,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
-from assistant_memoire.lexique import aucun_mot_commun
-from assistant_memoire.recherche import Resultat
+from assistant_memoire_rag.lexique import aucun_mot_commun
+from assistant_memoire_rag.recherche import Resultat
 
 # Plancher de sécurité, pas un critère de refus. Mesuré avec intfloat/multilingual-e5-small :
 # les questions du corpus ont un meilleur score entre 0,816 et 0,905 ; neuf questions hors

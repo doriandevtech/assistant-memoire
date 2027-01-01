@@ -1,9 +1,9 @@
 ---
 name: commit-message
-description: Rédiger un message de commit pour assistant-memoire-projet, au format `type(périmètre): description` en français. À utiliser quand l'utilisateur demande un message de commit, ou avant de committer des modifications.
+description: Rédiger un message de commit pour assistant-memoire-rag, au format `type(périmètre): description` en français. À utiliser quand l'utilisateur demande un message de commit, ou avant de committer des modifications.
 ---
 
-# Message de commit : assistant-memoire-projet
+# Message de commit : assistant-memoire-rag
 
 ## Format de la première ligne
 

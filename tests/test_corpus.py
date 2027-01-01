@@ -1,4 +1,4 @@
-from assistant_memoire.corpus import charger_corpus
+from assistant_memoire_rag.corpus import charger_corpus
 
 
 def test_noms_relatifs_et_ordre_stable(tmp_path):

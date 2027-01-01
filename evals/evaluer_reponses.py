@@ -1,9 +1,9 @@
 """Mesure les réponses rédigées par le modèle local. Gratuit, sans API.
 
-Chaque question suit le même chemin que ``assistant-memoire repondre --local``. Toutes les
+Chaque question suit le même chemin que ``assistant-memoire-rag repondre --local``. Toutes les
 réponses sont écrites dans ``evals/reponses_locales.md`` pour être relues.
 
-Usage, depuis la racine du projet, après ``assistant-memoire indexer`` :
+Usage, depuis la racine du projet, après ``assistant-memoire-rag indexer`` :
     ./venv/bin/python evals/evaluer_reponses.py
 """
 
@@ -14,13 +14,13 @@ import sys
 import time
 from pathlib import Path
 
-from assistant_memoire.embeddings import EncodeurE5
-from assistant_memoire.evaluation import faits_presents, taux
-from assistant_memoire.generation import ErreurApi
-from assistant_memoire.generation_locale import MODELE_LOCAL, ClientLocal
-from assistant_memoire.index import charger
-from assistant_memoire.recherche import top_k
-from assistant_memoire.reponse import ReponseNonVerifiee, refus_avant_appel, repondre
+from assistant_memoire_rag.embeddings import EncodeurE5
+from assistant_memoire_rag.evaluation import faits_presents, taux
+from assistant_memoire_rag.generation import ErreurApi
+from assistant_memoire_rag.generation_locale import MODELE_LOCAL, ClientLocal
+from assistant_memoire_rag.index import charger
+from assistant_memoire_rag.recherche import top_k
+from assistant_memoire_rag.reponse import ReponseNonVerifiee, refus_avant_appel, repondre
 
 RACINE = Path(__file__).resolve().parents[1]
 # Critères fixés avant la première mesure.

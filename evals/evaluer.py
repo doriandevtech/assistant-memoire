@@ -8,7 +8,7 @@ Trois catégories de questions dans ``questions.json`` :
   - ``sans_reponse`` : proche du projet, mais le corpus ne répond pas ;
   - ``sans_rapport`` : sans lien avec le projet.
 
-Usage, depuis la racine du projet, après ``assistant-memoire indexer`` :
+Usage, depuis la racine du projet, après ``assistant-memoire-rag indexer`` :
     ./venv/bin/python evals/evaluer.py
 """
 
@@ -18,11 +18,11 @@ import json
 import sys
 from pathlib import Path
 
-from assistant_memoire.embeddings import EncodeurE5
-from assistant_memoire.evaluation import atteint_seuil, compter_refus, document_trouve, taux
-from assistant_memoire.index import charger
-from assistant_memoire.recherche import top_k
-from assistant_memoire.reponse import SEUIL_MINIMUM, refus_avant_appel
+from assistant_memoire_rag.embeddings import EncodeurE5
+from assistant_memoire_rag.evaluation import atteint_seuil, compter_refus, document_trouve, taux
+from assistant_memoire_rag.index import charger
+from assistant_memoire_rag.recherche import top_k
+from assistant_memoire_rag.reponse import SEUIL_MINIMUM, refus_avant_appel
 
 RACINE = Path(__file__).resolve().parents[1]
 # Part minimale des questions du corpus dont le document attendu est dans les 5 premiers.

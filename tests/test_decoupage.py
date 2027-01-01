@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from assistant_memoire.decoupage import TAILLE_MAX_DEFAUT, decouper_document
+from assistant_memoire_rag.decoupage import TAILLE_MAX_DEFAUT, decouper_document
 
 CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 

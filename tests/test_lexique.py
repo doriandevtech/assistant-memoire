@@ -1,6 +1,6 @@
 import pytest
 
-from assistant_memoire.lexique import aucun_mot_commun, mots_utiles
+from assistant_memoire_rag.lexique import aucun_mot_commun, mots_utiles
 
 
 def test_mots_vides_et_mots_courts_sont_ecartes():

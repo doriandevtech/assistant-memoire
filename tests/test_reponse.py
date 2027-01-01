@@ -1,8 +1,8 @@
 import pytest
 
-from assistant_memoire.decoupage import Passage
-from assistant_memoire.recherche import Resultat
-from assistant_memoire.reponse import (
+from assistant_memoire_rag.decoupage import Passage
+from assistant_memoire_rag.recherche import Resultat
+from assistant_memoire_rag.reponse import (
     REFUS,
     SEUIL_MINIMUM,
     ReponseNonVerifiee,

@@ -1,6 +1,6 @@
-# assistant-memoire-projet
+# Assistant mémoire de projet (RAG)
 
-Assistant documentaire local en ligne de commande : il retrouve les passages utiles dans des documents de projet au format Markdown, puis rédige une réponse qui cite ses sources.
+`assistant-memoire-rag` est un assistant documentaire RAG (génération augmentée par recherche), local et en ligne de commande : il retrouve les passages utiles dans des documents de projet au format Markdown, puis rédige une réponse qui cite ses sources.
 
 > **Données fictives.** Tout le contenu de `corpus/` est inventé : le projet Orion, les personnes, les dates et les décisions. Aucun document réel n'est utilisé. La commande `repondre` sans `--local` envoie la question et les passages trouvés à l'API Claude : n'ajoutez dans `corpus/` que des documents que vous avez le droit de transmettre.
 
@@ -35,8 +35,8 @@ Le premier `indexer` télécharge le modèle `intfloat/multilingual-e5-small` (l
 ## Utilisation
 
 ```bash
-assistant-memoire indexer                       # découpe corpus/ et construit index/
-assistant-memoire chercher "Pourquoi la mise en production a-t-elle été repoussée ?" -k 3
+assistant-memoire-rag indexer                       # découpe corpus/ et construit index/
+assistant-memoire-rag chercher "Pourquoi la mise en production a-t-elle été repoussée ?" -k 3
 ```
 
 Sortie réelle sur le corpus fictif :
@@ -55,7 +55,7 @@ Si un document change sans que `indexer` soit relancé, `chercher` affiche un av
 ### Réponse rédigée en local (gratuite)
 
 ```bash
-assistant-memoire repondre --local "Pourquoi la mise en production a-t-elle été repoussée ?"
+assistant-memoire-rag repondre --local "Pourquoi la mise en production a-t-elle été repoussée ?"
 ```
 
 La rédaction est faite par `Qwen/Qwen3-1.7B` (Apache 2.0) sur la machine, sans clé ni API. Le premier lancement télécharge environ 4,1 Go ; ensuite, rien n'est envoyé à l'extérieur pour rédiger. Le refus avant appel et le contrôle des citations sont les mêmes. Ses réponses contiennent des erreurs (voir la mesure ci-dessous) : sous chaque réponse sourcée, la commande rappelle de la vérifier dans les sources citées.
@@ -63,7 +63,7 @@ La rédaction est faite par `Qwen/Qwen3-1.7B` (Apache 2.0) sur la machine, sans 
 Sorties réelles sur le corpus fictif (barres de chargement retirées) :
 
 ```
-$ assistant-memoire repondre --local "Quelle base de données est utilisée ?"
+$ assistant-memoire-rag repondre --local "Quelle base de données est utilisée ?"
 La base de données utilisée est PostgreSQL 16 [1].
 
 Sources :
@@ -71,14 +71,14 @@ Sources :
 
 À vérifier dans les sources citées.
 
-$ assistant-memoire repondre --local "Quelle est la marque du véhicule des techniciens ?"
+$ assistant-memoire-rag repondre --local "Quelle est la marque du véhicule des techniciens ?"
 Je ne trouve pas cette information dans le corpus.
 ```
 
 ### Réponse rédigée par l'API Claude (payante)
 
 ```bash
-assistant-memoire repondre "Pourquoi la mise en production a-t-elle été repoussée ?"
+assistant-memoire-rag repondre "Pourquoi la mise en production a-t-elle été repoussée ?"
 ```
 
 Cette commande envoie la question et les passages trouvés à l'API Claude (`claude-sonnet-5-6`). **Chaque appel est facturé** et nécessite la variable d'environnement `ANTHROPIC_API_KEY`. Ne committez jamais cette clé. `indexer` et `chercher` n'en ont pas besoin.

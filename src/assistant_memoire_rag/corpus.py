@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from assistant_memoire.decoupage import Passage, decouper_document
+from assistant_memoire_rag.decoupage import Passage, decouper_document
 
 
 def charger_corpus(dossier: Path) -> list[Passage]:
