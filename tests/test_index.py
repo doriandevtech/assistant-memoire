@@ -191,3 +191,14 @@ def test_index_abime_demande_de_reindexer(tmp_path, abimer):
         charger(tmp_path)
 
     assert "pickle" not in str(info.value)
+
+
+@pytest.mark.parametrize(
+    "vecteurs", [np.array(1.0), np.zeros(1)], ids=["scalaire", "une dimension"]
+)
+def test_vecteurs_de_mauvaise_forme_demandent_de_reindexer(tmp_path, vecteurs):
+    metadonnees = json.dumps({"modele": "m", "revision": "r", "empreinte": "e", "passages": []})
+    np.savez(tmp_path / FICHIER_INDEX, vecteurs=vecteurs, metadonnees=np.array(metadonnees))
+
+    with pytest.raises(ValueError, match="illisible.*indexer"):
+        charger(tmp_path)

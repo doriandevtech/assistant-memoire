@@ -20,7 +20,11 @@ def charger_corpus(dossier: Path) -> list[Passage]:
     passages: list[Passage] = []
     for chemin in sorted(dossier.rglob("*.md")):
         nom = chemin.relative_to(dossier).as_posix()
-        if not chemin.resolve().is_relative_to(racine):
+        try:
+            cible = chemin.resolve()
+        except RuntimeError as erreur:  # Python 3.12 ; ensuite, la lecture lève OSError.
+            raise ValueError(f"« {nom} » est un lien symbolique en boucle.") from erreur
+        if not cible.is_relative_to(racine):
             continue
         try:
             contenu = chemin.read_text(encoding="utf-8")

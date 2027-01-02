@@ -96,6 +96,8 @@ def charger(dossier: Path) -> Index:
             modele = donnees["modele"]
             revision = donnees["revision"]
             empreinte = donnees["empreinte"]
+        if vecteurs.ndim != 2:
+            raise ValueError("Les vecteurs doivent former un tableau à deux dimensions.")
     except (EOFError, KeyError, TypeError, ValueError, zipfile.BadZipFile) as erreur:
         raise ValueError(
             f"Index illisible dans « {dossier} ». Relancez la commande indexer."

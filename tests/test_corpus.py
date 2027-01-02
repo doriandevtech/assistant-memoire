@@ -43,3 +43,10 @@ def test_ignore_un_lien_qui_sort_du_corpus(tmp_path):
     (corpus / "interne.md").symlink_to(corpus / "doc.md")
 
     assert [p.fichier for p in charger_corpus(corpus)] == ["doc.md", "interne.md"]
+
+
+def test_lien_en_boucle_donne_une_erreur_geree_par_la_cli(tmp_path):
+    (tmp_path / "boucle.md").symlink_to("boucle.md")
+
+    with pytest.raises((ValueError, OSError), match="boucle.md"):
+        charger_corpus(tmp_path)
