@@ -161,3 +161,44 @@ def test_empreinte_change_avec_le_texte_et_l_ordre():
     assert empreinte_corpus(base) == empreinte_corpus([_passage(1, "a"), _passage(2, "b")])
     assert empreinte_corpus(base) != empreinte_corpus([_passage(1, "a"), _passage(2, "c")])
     assert empreinte_corpus(base) != empreinte_corpus(list(reversed(base)))
+
+
+def _archive_sans_vecteurs(chemin):
+    with open(chemin, "wb") as f:
+        np.savez(f, metadonnees=np.array("{}"))
+
+
+def _metadonnees_pas_json(chemin):
+    with open(chemin, "wb") as f:
+        np.savez(f, vecteurs=np.zeros((1, 3)), metadonnees=np.array("{"))
+
+
+@pytest.mark.parametrize(
+    "abimer",
+    [
+        lambda chemin: chemin.write_bytes(b""),
+        lambda chemin: chemin.write_bytes(b"abc\n"),
+        lambda chemin: chemin.write_bytes(b"PK\x03\x04 tronque"),
+        _archive_sans_vecteurs,
+        _metadonnees_pas_json,
+    ],
+    ids=["vide", "texte", "zip tronque", "sans vecteurs", "json invalide"],
+)
+def test_index_abime_demande_de_reindexer(tmp_path, abimer):
+    abimer(tmp_path / FICHIER_INDEX)
+
+    with pytest.raises(ValueError, match="illisible.*indexer") as info:
+        charger(tmp_path)
+
+    assert "pickle" not in str(info.value)
+
+
+@pytest.mark.parametrize(
+    "vecteurs", [np.array(1.0), np.zeros(1)], ids=["scalaire", "une dimension"]
+)
+def test_vecteurs_de_mauvaise_forme_demandent_de_reindexer(tmp_path, vecteurs):
+    metadonnees = json.dumps({"modele": "m", "revision": "r", "empreinte": "e", "passages": []})
+    np.savez(tmp_path / FICHIER_INDEX, vecteurs=vecteurs, metadonnees=np.array(metadonnees))
+
+    with pytest.raises(ValueError, match="illisible.*indexer"):
+        charger(tmp_path)
