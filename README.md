@@ -6,6 +6,15 @@
 
 Projet réalisé dans le cadre de l'auto-formation IA (niveau 3, assistant documentaire RAG). Le [bilan](BILAN.md) en résume les résultats et les difficultés. Le [récapitulatif](RECAPITULATIF.md) retrace les étapes menées.
 
+## À quoi sert l'assistant
+
+Retrouver une information dans des comptes rendus, des spécifications ou un registre des risques,
+et savoir d'où elle vient. C'est un projet de démonstration, à essayer sur le corpus fictif ou sur
+vos propres documents Markdown. Il n'est pas fait pour prendre une décision sans relire la source.
+
+Ce qu'il ne fait pas : lire les PDF ou les DOCX, tenir une conversation (chaque question est
+indépendante), mettre l'index à jour tout seul, gérer des droits d'accès entre utilisateurs.
+
 ## Ce qui marche, et ses limites
 
 | Fonction | État |
@@ -86,6 +95,69 @@ assistant-memoire-rag repondre "Pourquoi la mise en production a-t-elle été re
 Cette commande envoie la question et les passages trouvés à l'API Claude (`claude-sonnet-5-6`). **Chaque appel est facturé** et nécessite la variable d'environnement `ANTHROPIC_API_KEY`. Ne committez jamais cette clé. `indexer` et `chercher` n'en ont pas besoin.
 
 Le refus est rendu sans appel si le meilleur score est trop bas ou si la question ne partage aucun mot utile avec le meilleur passage. Ces deux contrôles ne détectent pas toutes les questions hors corpus. Après génération, une réponse sans citation, ou citant un numéro inexistant, n'est pas affichée. Le contrôle ne vérifie pas que le passage cité justifie la phrase.
+
+### Vos propres documents
+
+Les options `--corpus` et `--index` se placent avant la commande. Par défaut, `corpus/` et
+`index/` sont pris dans le dossier courant.
+
+```bash
+assistant-memoire-rag --corpus mes-docs --index mon-index indexer
+assistant-memoire-rag --corpus mes-docs --index mon-index chercher "Qui valide la recette ?"
+```
+
+Les fichiers `.md` des sous-dossiers sont lus, en UTF-8. Un titre `#` donne le nom du document,
+les titres `##` et `###` découpent les passages. `chercher` et `repondre` acceptent `-k` pour le
+nombre de passages (5 par défaut). Relancez `indexer` après chaque modification.
+
+### Messages d'erreur
+
+Les erreurs vont sur la sortie d'erreur, avec le code 1 (2 pour un argument invalide).
+
+| Message | Que faire |
+|---|---|
+| `Aucun index dans « … »` | lancer `indexer` |
+| `Index illisible dans « … »` | relancer `indexer` |
+| `Aucun passage trouvé dans « … »` | vérifier `--corpus` : il faut des fichiers `.md` non vides |
+| `« note.md » n'est pas encodé en UTF-8.` | réenregistrer le fichier en UTF-8 |
+| `Attention : l'index ne correspond plus au corpus` | relancer `indexer` (la recherche continue) |
+| `Clé absente : définissez la variable ANTHROPIC_API_KEY` | ajouter `--local`, ou définir la clé |
+| `La réponse ne cite aucun passage.` | réponse écartée : reformuler, ou lire les passages avec `chercher` |
+
+## Sécurité et confidentialité
+
+| Commande | Ce qui sort de la machine |
+|---|---|
+| `indexer`, `chercher` | rien de vos documents (le modèle est téléchargé depuis Hugging Face) |
+| `repondre --local` | rien de vos documents |
+| `repondre` | la question et les passages retenus, envoyés à l'API Claude |
+
+- **L'index contient le texte des documents** en clair (`index/index.npz`). Protégez-le comme le
+  corpus. `index/` est ignoré par git, un autre dossier ne l'est pas forcément.
+- **Injection de prompt** : un document peut contenir des instructions adressées au modèle. Le
+  contrôle des citations ne les détecte pas. N'indexez que des documents dont vous connaissez
+  l'origine. La réponse est seulement affichée : l'assistant n'exécute rien.
+- **Liens symboliques** : un lien du corpus qui pointe hors du dossier est ignoré, sans message.
+- **Clé d'API** : lue dans l'environnement, jamais écrite par le programme.
+- **Dépendances** : les modèles sont épinglés à une révision précise, les paquets Python ne sont
+  pas verrouillés (versions minimales seulement).
+- **Claude Code** : le dossier `.claude/` contient des hooks qui exécutent des scripts Python.
+  Relisez-les avant d'accepter de faire confiance au dépôt.
+- Signaler une faille : voir [SECURITY.md](SECURITY.md).
+
+## Limites connues
+
+En plus de la qualité mesurée ci-dessous :
+
+- Tout l'index est chargé en mémoire et comparé à chaque question. Testé sur 62 passages
+  seulement, pas sur un grand corpus ([#11](https://github.com/doriandevtech/assistant-memoire-rag/issues/11)).
+- Les refus avant appel sont réglés sur le corpus fictif : le seuil peut mal convenir à d'autres
+  documents.
+- Le refus par les mots et le découpage sont prévus pour le français.
+- Un passage de plus de 512 tokens est tronqué à l'encodage. Le maximum mesuré sur le corpus est
+  de 309.
+- L'assistant ne sait pas quelle information est la plus récente
+  ([#8](https://github.com/doriandevtech/assistant-memoire-rag/issues/8)).
 
 ## Évaluation
 
