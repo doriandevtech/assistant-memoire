@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "assistant-memoire-rag"
-version = "0.1.3"
+version = "0.1.4"
 description = "Assistant documentaire RAG local : réponses citées sur des documents de projet fictifs"
 readme = "README.md"
 requires-python = ">=3.12"
