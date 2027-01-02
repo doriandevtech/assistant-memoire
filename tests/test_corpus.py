@@ -1,3 +1,5 @@
+import pytest
+
 from assistant_memoire_rag.corpus import charger_corpus
 
 
@@ -23,3 +25,21 @@ def test_ignore_les_fichiers_qui_ne_sont_pas_markdown(tmp_path):
 
 def test_dossier_vide_donne_aucun_passage(tmp_path):
     assert charger_corpus(tmp_path) == []
+
+
+def test_fichier_mal_encode_est_nomme(tmp_path):
+    (tmp_path / "note.md").write_bytes("## Été\n\nTexte.\n".encode("latin-1"))
+
+    with pytest.raises(ValueError, match="note.md.*UTF-8"):
+        charger_corpus(tmp_path)
+
+
+def test_ignore_un_lien_qui_sort_du_corpus(tmp_path):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "doc.md").write_text("## Oui\n\nPris.\n", encoding="utf-8")
+    (tmp_path / "prive.md").write_text("## Non\n\nPrivé.\n", encoding="utf-8")
+    (corpus / "lien.md").symlink_to(tmp_path / "prive.md")
+    (corpus / "interne.md").symlink_to(corpus / "doc.md")
+
+    assert [p.fichier for p in charger_corpus(corpus)] == ["doc.md", "interne.md"]

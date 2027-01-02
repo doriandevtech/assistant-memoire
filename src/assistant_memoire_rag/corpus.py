@@ -12,9 +12,19 @@ def charger_corpus(dossier: Path) -> list[Passage]:
 
     Les fichiers sont triés par chemin, pour que la numérotation soit stable d'un lancement
     à l'autre. Le nom d'un fichier est son chemin relatif à ``dossier``, en séparateurs ``/``.
+
+    Un lien symbolique qui pointe hors du dossier est ignoré : son contenu pourrait sinon
+    partir à l'API avec les passages. Lève ``ValueError`` sur un fichier qui n'est pas en UTF-8.
     """
+    racine = dossier.resolve()
     passages: list[Passage] = []
     for chemin in sorted(dossier.rglob("*.md")):
         nom = chemin.relative_to(dossier).as_posix()
-        passages.extend(decouper_document(nom, chemin.read_text(encoding="utf-8")))
+        if not chemin.resolve().is_relative_to(racine):
+            continue
+        try:
+            contenu = chemin.read_text(encoding="utf-8")
+        except UnicodeDecodeError as erreur:
+            raise ValueError(f"« {nom} » n'est pas encodé en UTF-8.") from erreur
+        passages.extend(decouper_document(nom, contenu))
     return passages

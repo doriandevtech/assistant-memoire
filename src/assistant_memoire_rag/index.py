@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import zipfile
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -85,16 +86,20 @@ def charger(dossier: Path) -> Index:
     if not chemin.is_file():
         raise IndexAbsent(f"Aucun index dans « {dossier} ». Lancez d'abord la commande indexer.")
 
-    with np.load(chemin, allow_pickle=False) as fichier:
-        vecteurs = fichier["vecteurs"]
-        try:
+    # Le message d'origine de numpy peut conseiller « allow_pickle=True », ce qui permettrait à
+    # un fichier piégé d'exécuter du code : on le remplace toujours.
+    try:
+        with np.load(chemin, allow_pickle=False) as fichier:
+            vecteurs = fichier["vecteurs"]
             donnees = json.loads(str(fichier["metadonnees"]))
             passages = [Passage(**p) for p in donnees["passages"]]
             modele = donnees["modele"]
             revision = donnees["revision"]
             empreinte = donnees["empreinte"]
-        except (KeyError, TypeError) as erreur:
-            raise ValueError("Index illisible : métadonnées absentes ou mal formées.") from erreur
+    except (EOFError, KeyError, TypeError, ValueError, zipfile.BadZipFile) as erreur:
+        raise ValueError(
+            f"Index illisible dans « {dossier} ». Relancez la commande indexer."
+        ) from erreur
 
     if len(passages) != vecteurs.shape[0]:
         raise ValueError("Index incohérent : passages et vecteurs ne correspondent pas.")
